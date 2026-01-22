@@ -1,0 +1,81 @@
+---
+description: "Diretrizes gerais do projeto Gen Docs: stack, padrões de código e arquitetura"
+alwaysApply: true
+---
+
+# Diretrizes do Projeto Gen Docs
+
+## Stack Tecnológica
+
+- **Framework**: Next.js 16 com App Router
+- **Linguagem**: TypeScript
+- **Database**: PostgreSQL via Supabase
+- **ORM**: Prisma 7 com adapter PostgreSQL
+- **Autenticação**: JWT + bcrypt
+- **Validação**: Zod
+- **Estado**: Zustand
+- **UI**: Shadcn UI + Tailwind CSS
+- **Animações**: Framer Motion (se necessário)
+
+## Estrutura de Pastas
+
+```
+app/
+  (auth)/          # Páginas de autenticação
+  (dashboard)/     # Páginas protegidas
+  api/             # API Routes
+components/
+  auth/            # Componentes de auth
+  home/            # Componentes da home
+  ui/              # Componentes reutilizáveis
+lib/
+  auth.ts          # Utilitários de auth
+  prisma.ts        # Cliente Prisma
+  validations/     # Schemas Zod
+  types/           # Tipos TypeScript
+prisma/
+  schema.prisma    # Schema do banco
+  seed.ts          # Seed de dados
+```
+
+## Padrões de Código
+
+### TypeScript
+- Sempre tipar explicitamente parâmetros de função
+- Usar interfaces para objetos complexos
+- Preferir `type` para unions e primitivos
+- Evitar `any`, usar `unknown` quando necessário
+
+### React
+- Componentes funcionais com hooks
+- Use "use client" apenas quando necessário
+- Prefixe hooks customizados com `use`
+- Mantenha componentes pequenos e focados
+
+### Prisma
+- Modelos em PascalCase
+- Campos em camelCase
+- Use `@@map` para nomes de tabelas em português
+- Sempre adicione índices em campos de busca
+
+### API Routes
+- Valide entrada com Zod
+- Retorne status HTTP apropriados
+- Use try/catch para erros
+- Sempre remova dados sensíveis da resposta
+
+## Segurança
+
+- Nunca exponha senhas ou tokens
+- Use cookies HTTPOnly para autenticação
+- Hash senhas com bcrypt (12 rounds)
+- Valide TODAS as entradas do usuário
+- Sanitize outputs para prevenir XSS
+
+## Boas Práticas
+
+1. **Commits**: Siga @commit-guidelines.mdc
+2. **Branches**: Use feature branches
+3. **Code Review**: Sempre revisar antes de merge
+4. **Testes**: Teste funcionalidades críticas
+5. **Documentação**: Mantenha README atualizado

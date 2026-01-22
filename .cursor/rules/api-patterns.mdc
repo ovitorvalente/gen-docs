@@ -1,0 +1,119 @@
+---
+description: "Padrões para criação de rotas de API no Next.js com validação e segurança"
+globs: ["app/api/**/*.ts"]
+alwaysApply: false
+---
+
+# Padrões de API Routes
+
+## Estrutura Padrão
+
+```typescript
+import { NextResponse } from "next/server";
+import { z } from "zod";
+
+// Schema de validação
+const schema = z.object({
+  campo: z.string().min(1),
+});
+
+export async function POST(request: Request) {
+  try {
+    const body = await request.json();
+    
+    // Validação com Zod
+    const dadosValidados = schema.parse(body);
+    
+    // Lógica da API
+    const resultado = await minhaFuncao(dadosValidados);
+    
+    return NextResponse.json({ 
+      success: true, 
+      data: resultado 
+    });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        {
+          error: "Dados inválidos",
+          details: error.issues.map((err: z.ZodIssue) => ({
+            field: err.path.join("."),
+            message: err.message,
+          })),
+        },
+        { status: 400 }
+      );
+    }
+
+    console.error("Erro:", error);
+    return NextResponse.json(
+      { error: "Erro interno do servidor" },
+      { status: 500 }
+    );
+  }
+}
+```
+
+## Autenticação em APIs
+
+Para rotas protegidas:
+
+```typescript
+import { verificarToken } from "@/lib/auth";
+import { cookies } from "next/headers";
+
+export async function GET(request: Request) {
+  const token = cookies().get("auth-token")?.value;
+  
+  if (!token) {
+    return NextResponse.json(
+      { error: "Não autorizado" },
+      { status: 401 }
+    );
+  }
+  
+  const payload = verificarToken(token);
+  if (!payload) {
+    return NextResponse.json(
+      { error: "Token inválido" },
+      { status: 401 }
+    );
+  }
+  
+  // Continua com a lógica...
+}
+```
+
+## Cookies e Segurança
+
+Ao definir cookies de autenticação:
+
+```typescript
+response.cookies.set("auth-token", token, {
+  httpOnly: true,
+  secure: process.env.NODE_ENV === "production",
+  sameSite: "lax",
+  maxAge: 60 * 60 * 24 * 7, // 7 dias
+  path: "/",
+});
+```
+
+## Status HTTP Corretos
+
+- **200**: Sucesso geral
+- **201**: Recurso criado
+- **400**: Erro de validação
+- **401**: Não autenticado
+- **403**: Sem permissão
+- **404**: Não encontrado
+- **409**: Conflito (ex: email já existe)
+- **500**: Erro interno
+
+## Remoção de Dados Sensíveis
+
+Sempre remova senhas e tokens antes de retornar:
+
+```typescript
+const { senha, ...usuarioSemSenha } = usuario;
+return NextResponse.json({ user: usuarioSemSenha });
+```
