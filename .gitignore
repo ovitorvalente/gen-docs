@@ -39,3 +39,14 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+/lib/generated/prisma
+
+# Credenciais de desenvolvimento (NÃO COMMITAR)
+DEV_CREDENTIALS.md
+
+# Banco de dados local
+*.db
+*.db-journal
+dev.db
+dev.db-journal
