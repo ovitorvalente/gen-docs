@@ -3,6 +3,7 @@ import * as bcrypt from "bcryptjs";
 
 // Importa o prisma client do lib/prisma.ts para manter consistência
 import { prisma } from "../lib/prisma";
+import { seedTemplates } from "./seed-templates";
 
 async function main() {
   console.log("🌱 Iniciando seed do banco de dados...");
@@ -47,6 +48,9 @@ async function main() {
 
     console.log(`✅ Usuário criado: ${novoUsuario.nome} (${novoUsuario.email})`);
   }
+
+  // Cria templates padrão
+  await seedTemplates(prisma);
 
   console.log("🎉 Seed concluído com sucesso!");
 }
