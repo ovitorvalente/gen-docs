@@ -15,8 +15,9 @@ model User {
   criadoEm  DateTime @default(now())
   atualizadoEm DateTime @updatedAt
 
-  sessoes   Session[]
+  sessoes    Session[]
   documentos Documento[]
+  templates  Template[]
 
   @@map("usuarios")
 }
@@ -31,6 +32,22 @@ model Session {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@map("sessoes")
+}
+
+model Template {
+  id          String   @id @default(uuid())
+  titulo      String
+  conteudo    String   @db.Text // Conteúdo do template com placeholders
+  imageUrl    String?  // URL da imagem para o documento
+  rules       String?  @db.Text // Regras específicas do template
+  localPadrao String?  // Local padrão para documentos (ex: "VOLTA REDONDA")
+  userId      String
+  criadoEm    DateTime @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("templates")
 }
 
 model Documento {
