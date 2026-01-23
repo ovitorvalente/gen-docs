@@ -5,12 +5,32 @@ alwaysApply: false
 
 # Regras de Commit
 
-## Formato do Commit
+## 📋 Regras Principais
+
+1. **Sempre criar uma nova branch** antes de fazer commits
+2. **Máximo de 4 arquivos** por commit
+3. **Mensagens descritivas** seguindo o padrão `<tipo>: <descrição>`
+4. **Commits atômicos** - uma mudança lógica por commit
+5. **Nunca commitar `package.json`** - excluir sempre dos commits
+
+## 🔄 Fluxo Obrigatório
+
+1. Criar branch: `git checkout -b feat/nome-da-funcionalidade`
+2. Verificar arquivos: `git status`
+3. Agrupar arquivos logicamente (máx. 4 por commit)
+4. Fazer commit com mensagem descritiva
+5. Repetir até commitar todos os arquivos
+6. **Ao final dos commits:**
+   - Colocar `package.json` em stash: `git stash -u`
+   - Publicar a branch: `git push -u origin nome-da-branch`
+   - Retornar para main: `git checkout main`
+
+## 📝 Formato do Commit
 
 ```
 <tipo>(<escopo>): <descrição>
 
-[corpo opcional]
+[corpo opcional com detalhes]
 
 [rodapé opcional]
 ```
@@ -35,6 +55,8 @@ alwaysApply: false
 - **api**: Rotas de API
 - **ui**: Componentes de interface
 - **config**: Arquivos de configuração
+- **templates**: Templates e documentos
+- **pdf**: Geração de PDF
 
 ## Boas Práticas
 
@@ -43,7 +65,7 @@ alwaysApply: false
 3. Primeira letra minúscula
 4. Sem ponto final na descrição
 5. Commits atômicos (uma mudança lógica)
-6. Máximo 4 arquivos relacionados por commit
+6. **Máximo 4 arquivos relacionados por commit**
 
 ## Exemplos
 
@@ -56,9 +78,47 @@ feat(auth): adiciona autenticação JWT
 - Adiciona cookies HTTPOnly
 ```
 
+```
+fix(pdf): corrigir erro de cores lab() no html2canvas
+
+- Converter cores modernas para RGB no onclone
+- Adicionar fallback para cores problemáticas
+```
+
+```
+refactor(templates): separar lógica de processamento
+
+- Extrair processamento para lib/template-processor
+- Separar validação em schemas Zod
+```
+
 ### Ruim ❌
 ```
 Update files
 fix bug
 WIP
+feat: mudanças
 ```
+
+## 🚫 Anti-Padrões
+
+- ❌ Commitar diretamente na main/master
+- ❌ Commits com mais de 4 arquivos
+- ❌ Mensagens vazias: `"update"`, `"fix"`, `"mudanças"`
+- ❌ Arquivos não relacionados no mesmo commit
+- ❌ Commitar `package.json`
+
+## ✅ Checklist
+
+Antes de commitar:
+- [ ] Nova branch criada?
+- [ ] Mensagem descritiva?
+- [ ] Máximo de 4 arquivos?
+- [ ] Arquivos logicamente relacionados?
+- [ ] Commit atômico?
+- [ ] `package.json` excluído do commit?
+
+Após todos os commits:
+- [ ] `package.json` colocado em stash (`git stash -u`)?
+- [ ] Branch publicada (`git push -u origin nome-da-branch`)?
+- [ ] Retornado para main (`git checkout main`)?
